@@ -1,0 +1,91 @@
+╔══════════════════════════════════════════════════════════════════╗
+║         🤖 AI CHATBOT QUICK SETUP - 5 MINUTE GUIDE              ║
+╚══════════════════════════════════════════════════════════════════╝
+
+⚡ STEP 1: Get API Key (2 minutes)
+────────────────────────────────────────────────────────────────────
+1. Go to: https://makersuite.google.com/app/apikey
+2. Sign in with Google account
+3. Click "Create API Key"
+4. Copy the key (looks like: AIzaSyXXXXXXXXXXXXXXXXXXXXXXXXXX)
+
+
+⚡ STEP 2: Install Package (1 minute)
+────────────────────────────────────────────────────────────────────
+Open terminal in backend folder:
+
+    cd backend
+    pip install google-generativeai python-dotenv
+
+
+⚡ STEP 3: Create .env file (1 minute)
+────────────────────────────────────────────────────────────────────
+Create a file named ".env" in the backend folder with:
+
+GEMINI_API_KEY=paste_your_api_key_here
+
+Example:
+GEMINI_API_KEY=AIzaSyXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+
+⚡ STEP 4: Restart Backend (30 seconds)
+────────────────────────────────────────────────────────────────────
+Stop the Django server (Ctrl+C) and restart:
+
+    python manage.py runserver
+
+
+⚡ STEP 5: Test It! (30 seconds)
+────────────────────────────────────────────────────────────────────
+1. Open http://localhost:3000
+2. Login to your account
+3. Go to Dashboard
+4. Find "AI Cyber Assistant" chatbot
+5. Type: "What is phishing?"
+
+✅ If you get a response, YOU'RE DONE! 🎉
+
+
+═══════════════════════════════════════════════════════════════════
+
+🐛 TROUBLESHOOTING:
+
+Problem: "API key not configured"
+Fix: Check if .env file exists and has GEMINI_API_KEY
+
+Problem: "Module not found: google.generativeai"
+Fix: Run: pip install google-generativeai
+
+Problem: "Failed to get a response"
+Fix: Check internet connection and API key validity
+
+═══════════════════════════════════════════════════════════════════
+
+📝 EXAMPLE QUESTIONS TO ASK:
+• "What is phishing?"
+• "Which IPC section covers identity theft?"
+• "Give me a cybersecurity tip"
+• "What is IT Act Section 66C?"
+• "How to protect from ransomware?"
+
+═══════════════════════════════════════════════════════════════════
+
+🎯 WHAT THE AI CAN DO:
+✓ Answer cybersecurity questions
+✓ Explain IPC sections (354C, 354D, 383, 415, 463-470, 499-500, 503)
+✓ Explain IT Act sections (43, 66, 66A-F, 67, 67A, 67B)
+✓ Provide safety tips
+✓ Help with cybercrime definitions
+✓ Maintain conversation context
+
+═══════════════════════════════════════════════════════════════════
+
+💰 COST: FREE! 
+• 60 requests/minute
+• 1,500 requests/day
+• More than enough for development!
+
+═══════════════════════════════════════════════════════════════════
+
+📖 For detailed guide: See AI_CHATBOT_SETUP.md
+

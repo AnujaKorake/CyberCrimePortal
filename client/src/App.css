@@ -1,0 +1,401 @@
+/* ========================================
+THEME VARIABLES
+======================================== */
+:root {
+  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --warning-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  --dark-gradient: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+  
+  --cyber-blue: #0d6efd;
+  --cyber-green: #198754;
+  --cyber-red: #dc3545;
+  --cyber-orange: #fd7e14;
+  --cyber-purple: #6f42c1;
+}
+
+/* ========================================
+BASE & APP
+======================================== */
+.App {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #212529;
+}
+
+/* ========================================
+TYPOGRAPHY
+======================================== */
+.gradient-text {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cyber-glitch {
+  position: relative;
+  animation: glitch 2s infinite;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+/* ========================================
+LAYOUT & CONTAINERS
+======================================== */
+.report-container {
+  background: var(--primary-gradient);
+  min-height: 100vh;
+}
+
+.cyber-container {
+  background: rgba(13, 110, 253, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+}
+
+/* ========================================
+CARDS
+======================================== */
+.action-card,
+.stat-card,
+.feature-card {
+  border: none;
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.action-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* ========================================
+BUTTONS
+======================================== */
+.btn-primary {
+  background: var(--primary-gradient);
+  border: none;
+  border-radius: 50px;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-outline-light {
+  border-radius: 50px;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-light:hover {
+  transform: translateY(-2px);
+}
+
+.cyber-btn {
+  background: linear-gradient(45deg, var(--cyber-purple), var(--cyber-blue));
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.cyber-btn:hover {
+  background: linear-gradient(45deg, var(--cyber-blue), var(--cyber-purple));
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(111, 66, 193, 0.4);
+}
+
+/* ========================================
+NAVIGATION
+======================================== */
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.navbar-dark {
+  background: var(--dark-gradient) !important;
+}
+
+/* ========================================
+HERO SECTION
+======================================== */
+.hero-section {
+  background: var(--primary-gradient);
+  color: white;
+  padding: 5rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grain)"/></svg>');
+  pointer-events: none;
+}
+
+/* ========================================
+VOICE RECORDER
+======================================== */
+.voice-recorder-wave {
+  background: var(--success-gradient);
+  border-radius: 15px;
+  padding: 2rem;
+}
+
+.recording-timer {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--cyber-red);
+}
+
+.analysis-result-card {
+  border-left: 4px solid var(--cyber-blue);
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.confidence-meter {
+  height: 8px;
+  border-radius: 4px;
+  background: #dee2e6;
+  overflow: hidden;
+}
+
+.confidence-meter-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* ========================================
+FILE UPLOAD
+======================================== */
+.file-upload-dropzone {
+  border: 2px dashed var(--cyber-blue);
+  border-radius: 10px;
+  padding: 2rem;
+  text-align: center;
+  background: rgba(13, 110, 253, 0.05);
+  transition: all 0.3s ease;
+}
+
+.file-upload-dropzone:hover {
+  background: rgba(13, 110, 253, 0.1);
+  border-color: #0b5ed7;
+}
+
+/* ========================================
+FORMS
+======================================== */
+.form-control:focus, .form-select:focus {
+  border-color: var(--cyber-blue);
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+  transform: translateY(-1px);
+}
+
+.cyber-input {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  backdrop-filter: blur(10px);
+}
+
+.cyber-input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ========================================
+TABLES
+======================================== */
+.table th {
+  border-top: none;
+  font-weight: 600;
+  background: var(--primary-gradient);
+  color: white;
+}
+
+.cyber-table {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.cyber-table th {
+  background: rgba(13, 110, 253, 0.2);
+  color: white;
+}
+
+/* ========================================
+ANIMATIONS
+======================================== */
+.fade-in { animation: fadeIn 0.8s ease-in; }
+.slide-up { animation: slideUp 0.8s ease-out; }
+.success-pulse { animation: successPulse 2s ease-in-out infinite; }
+.pulse { animation: pulse 2s infinite; }
+.float { animation: float 3s ease-in-out infinite; }
+
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+@keyframes slideUp { from {opacity:0; transform:translateY(30px);} to {opacity:1; transform:translateY(0);} }
+@keyframes successPulse {0%{transform:scale(1);}50%{transform:scale(1.05);}100%{transform:scale(1);} }
+@keyframes pulse {0%{transform:scale(1);}50%{transform:scale(1.05);}100%{transform:scale(1);} }
+@keyframes float {0%{transform:translateY(0);}50%{transform:translateY(-10px);}100%{transform:translateY(0);} }
+
+/* ========================================
+SCROLLBARS
+======================================== */
+.cyber-scrollbar::-webkit-scrollbar { width: 8px; }
+.cyber-scrollbar::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.1); }
+.cyber-scrollbar::-webkit-scrollbar-thumb { background: var(--cyber-blue); border-radius: 4px; }
+.cyber-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--cyber-purple); }
+
+/* ========================================
+LOGIN / REGISTER
+======================================== */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-gradient);
+}
+
+.auth-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+/* ========================================
+DARK MODE
+======================================== */
+@media (prefers-color-scheme: dark) {
+  .cyber-glass { background: rgba(0, 0, 0, 0.2); }
+  .cyber-table { background: rgba(0, 0, 0, 0.1); }
+  .cyber-table th { background: rgba(13, 110, 253, 0.3); }
+}
+
+/* Custom CSS for CyberSafe Portal */
+:root {
+  --primary: #0d6efd;
+  --secondary: #6c757d;
+  --success: #198754;
+  --info: #0dcaf0;
+  --warning: #ffc107;
+  --danger: #dc3545;
+  --light: #f8f9fa;
+  --dark: #212529;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f7fb;
+}
+
+.card {
+  border-radius: 0.75rem;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+
+.btn {
+  border-radius: 0.5rem;
+  font-weight: 500;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+}
+
+.step-content {
+  min-height: 400px;
+}
+
+/* Voice recorder animation */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.recording {
+  animation: pulse 1s infinite;
+}
+
+/* Custom progress bar */
+.progress {
+  height: 0.5rem;
+  border-radius: 0.5rem;
+}
+
+/* Table styling */
+.table th {
+  border-top: none;
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+/* Form styling */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Badge styling */
+.badge {
+  font-size: 0.75em;
+}
+
+/* Footer styling */
+footer {
+  margin-top: auto;
+}

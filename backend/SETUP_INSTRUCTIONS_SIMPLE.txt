@@ -1,0 +1,134 @@
+╔══════════════════════════════════════════════════════════════════╗
+║              🎯 SIMPLE SETUP GUIDE - DO THIS NOW                 ║
+╚══════════════════════════════════════════════════════════════════╝
+
+✅ GOOD NEWS: AI Assistant is now in TWO places on Dashboard!
+   1. Navbar button (top right) → Opens in popup
+   2. Below the graph → Always visible, scroll down to see it
+
+
+⚠️  TO MAKE IT WORK: You need to add your API key!
+
+
+═══════════════════════════════════════════════════════════════════
+STEP 1: Create .env File (1 minute)
+═══════════════════════════════════════════════════════════════════
+
+1. Open Notepad or VS Code
+2. Type this EXACTLY:
+
+GEMINI_API_KEY=your_api_key_here
+
+3. Save as: backend\.env
+   (Make sure it's in the backend folder where manage.py is)
+   (Make sure file name is .env with the dot!)
+   (Save as "All Files" not "Text Document")
+
+
+═══════════════════════════════════════════════════════════════════
+STEP 2: Get Google Gemini API Key (2 minutes)
+═══════════════════════════════════════════════════════════════════
+
+1. Go to: https://makersuite.google.com/app/apikey
+2. Sign in with Google
+3. Click "Create API Key"
+4. Copy the key (starts with AIzaSy...)
+5. Open your .env file
+6. Replace "your_api_key_here" with the actual key
+
+Example:
+GEMINI_API_KEY=AIzaSyAbCdEfGhIjKlMnOpQrStUvWxYz1234567890
+
+
+═══════════════════════════════════════════════════════════════════
+STEP 3: Install Package (30 seconds)
+═══════════════════════════════════════════════════════════════════
+
+Open terminal in backend folder:
+
+cd backend
+pip install google-generativeai python-dotenv
+
+
+═══════════════════════════════════════════════════════════════════
+STEP 4: Restart Servers (30 seconds)
+═══════════════════════════════════════════════════════════════════
+
+Backend:
+cd backend
+python manage.py runserver
+
+Frontend (new terminal):
+cd client
+npm start
+
+
+═══════════════════════════════════════════════════════════════════
+STEP 5: TEST IT! (30 seconds)
+═══════════════════════════════════════════════════════════════════
+
+1. Open http://localhost:3000
+2. Login
+3. Go to Dashboard
+4. Scroll down past the graph
+5. You'll see "AI Cyber Assistant (Beta)"
+6. Type: "What is phishing?"
+7. You should get a DETAILED AI response!
+
+
+═══════════════════════════════════════════════════════════════════
+✅ HOW TO KNOW IF IT'S WORKING:
+═══════════════════════════════════════════════════════════════════
+
+Working:
+  ✅ Detailed, smart responses about cybersecurity
+  ✅ Explains IPC sections and IT Act
+  ✅ Remembers previous conversation
+
+NOT Working (still using fallback):
+  ❌ Generic responses like "I understand you need help..."
+  ❌ Same response for different questions
+  ❌ Doesn't answer specific questions
+
+
+═══════════════════════════════════════════════════════════════════
+🐛 IF IT DOESN'T WORK:
+═══════════════════════════════════════════════════════════════════
+
+1. Check .env file:
+   - Is it in backend folder?
+   - Named exactly: .env (with dot)
+   - Has your real API key?
+
+2. Run diagnostic:
+   cd backend
+   python test_ai_chatbot.py
+
+3. Check browser console (press F12):
+   - Should see: "🤖 Calling AI API..."
+   - Should see: "✅ AI response received"
+   - If you see: "⚠️ AI API error" → API key is wrong
+
+4. Check Django terminal:
+   - Should see: "🤖 AI Chatbot request from user..."
+   - Should see: "✅ AI Response generated"
+
+
+═══════════════════════════════════════════════════════════════════
+💡 QUICK TEST:
+═══════════════════════════════════════════════════════════════════
+
+Ask: "What is IPC Section 66C?"
+
+Expected AI Response:
+"IPC Section 66C deals with identity theft. It covers punishment 
+for dishonestly using someone's electronic signature, password..."
+
+If you get that kind of detailed answer → IT'S WORKING! 🎉
+
+
+═══════════════════════════════════════════════════════════════════
+
+For detailed guide, see: DASHBOARD_AI_SETUP.md
+
+
