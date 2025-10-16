@@ -1,0 +1,180 @@
+.scenario-survivor-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  background-attachment: fixed;
+}
+
+.game-intro-card,
+.results-card {
+  border-radius: 20px;
+  animation: slideUp 0.6s ease;
+}
+
+.feature-box {
+  padding: 1.5rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+
+.feature-box:hover {
+  transform: translateY(-5px);
+}
+
+.scenario-card {
+  border-radius: 20px;
+  animation: fadeIn 0.6s ease;
+}
+
+.scenario-icon {
+  animation: bounce 2s ease infinite;
+}
+
+.choice-btn {
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+  border: 2px solid #0d6efd;
+}
+
+.choice-btn:hover {
+  transform: translateX(10px);
+  box-shadow: 0 5px 20px rgba(13, 110, 253, 0.3);
+  background: #0d6efd;
+  color: white;
+}
+
+.choice-letter {
+  display: inline-block;
+  width: 35px;
+  height: 35px;
+  background: #0d6efd;
+  color: white;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 35px;
+  margin-right: 1rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.choice-btn:hover .choice-letter {
+  background: white;
+  color: #0d6efd;
+}
+
+.feedback-card {
+  border-radius: 16px;
+  animation: popIn 0.5s ease;
+}
+
+.feedback-card.safe {
+  border: 3px solid #28a745;
+  background: linear-gradient(to bottom, #d4edda, #ffffff);
+}
+
+.feedback-card.unsafe {
+  border: 3px solid #dc3545;
+  background: linear-gradient(to bottom, #f8d7da, #ffffff);
+}
+
+.advice-box {
+  background: #e7f3ff;
+  border-left: 4px solid #0d6efd;
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.health-bar {
+  height: 30px;
+  border-radius: 15px;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.stat-card {
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: scale(1.05);
+}
+
+.progress-thin {
+  height: 8px;
+  border-radius: 10px;
+}
+
+.celebration-modal .modal-content {
+  background: transparent !important;
+  border: none !important;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.05);
+  }
+}
+
+@media (max-width: 768px) {
+  .choice-btn {
+    padding: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .choice-letter {
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    margin-right: 0.75rem;
+  }
+
+  .scenario-icon span {
+    font-size: 60px !important;
+  }
+
+  .health-bar {
+    height: 25px;
+  }
+}
+

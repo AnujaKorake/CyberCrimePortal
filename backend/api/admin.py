@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
-from .models import User, Incident, EvidenceFile
+from .models import User, Incident, EvidenceFile, GameProgress, GameScore, Achievement, Leaderboard
 
 
 @admin.register(User)
@@ -87,4 +87,122 @@ class EvidenceFileAdmin(admin.ModelAdmin):
         """Optimize queryset with select_related"""
         qs = super().get_queryset(request)
         return qs.select_related('incident', 'incident__user')
+
+
+# Gamified Learning Admin
+
+@admin.register(GameProgress)
+class GameProgressAdmin(admin.ModelAdmin):
+    """Admin configuration for Game Progress"""
+    
+    list_display = ['user', 'game_type', 'total_score', 'high_score', 'games_played', 
+                    'games_won', 'level', 'experience_points', 'last_played']
+    list_filter = ['game_type', 'level', 'created_at', 'last_played']
+    search_fields = ['user__email', 'user__name']
+    readonly_fields = ['created_at', 'updated_at', 'last_played']
+    ordering = ['-total_score', '-level']
+    
+    fieldsets = (
+        ('User & Game', {
+            'fields': ('user', 'game_type')
+        }),
+        ('Scores', {
+            'fields': ('total_score', 'high_score', 'games_played', 'games_won')
+        }),
+        ('Progress', {
+            'fields': ('level', 'experience_points', 'badges_earned')
+        }),
+        ('Timestamps', {
+            'fields': ('created_at', 'updated_at', 'last_played'),
+            'classes': ('collapse',)
+        }),
+    )
+    
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+        return qs.select_related('user')
+
+
+@admin.register(GameScore)
+class GameScoreAdmin(admin.ModelAdmin):
+    """Admin configuration for Game Scores"""
+    
+    list_display = ['user', 'game_type', 'score', 'accuracy', 'difficulty_level', 
+                    'time_taken', 'streak', 'created_at']
+    list_filter = ['game_type', 'difficulty_level', 'created_at']
+    search_fields = ['user__email', 'user__name']
+    readonly_fields = ['created_at']
+    ordering = ['-created_at', '-score']
+    
+    fieldsets = (
+        ('Game Info', {
+            'fields': ('user', 'game_type', 'difficulty_level')
+        }),
+        ('Performance', {
+            'fields': ('score', 'correct_answers', 'total_questions', 'accuracy', 
+                      'time_taken', 'streak', 'bonus_points')
+        }),
+        ('Timestamp', {
+            'fields': ('created_at',)
+        }),
+    )
+    
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+        return qs.select_related('user')
+
+
+@admin.register(Achievement)
+class AchievementAdmin(admin.ModelAdmin):
+    """Admin configuration for Achievements"""
+    
+    list_display = ['user', 'badge_name', 'badge_type', 'game_type', 'earned_at']
+    list_filter = ['badge_type', 'game_type', 'earned_at']
+    search_fields = ['user__email', 'user__name', 'badge_name']
+    readonly_fields = ['earned_at']
+    ordering = ['-earned_at']
+    
+    fieldsets = (
+        ('Achievement Info', {
+            'fields': ('user', 'badge_name', 'badge_type', 'game_type')
+        }),
+        ('Details', {
+            'fields': ('description', 'icon')
+        }),
+        ('Timestamp', {
+            'fields': ('earned_at',)
+        }),
+    )
+    
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+        return qs.select_related('user')
+
+
+@admin.register(Leaderboard)
+class LeaderboardAdmin(admin.ModelAdmin):
+    """Admin configuration for Leaderboard"""
+    
+    list_display = ['rank', 'user', 'game_type', 'total_score', 'weekly_score', 
+                    'monthly_score', 'updated_at']
+    list_filter = ['game_type', 'updated_at']
+    search_fields = ['user__email', 'user__name']
+    readonly_fields = ['updated_at']
+    ordering = ['game_type', 'rank']
+    
+    fieldsets = (
+        ('Ranking Info', {
+            'fields': ('user', 'game_type', 'rank')
+        }),
+        ('Scores', {
+            'fields': ('total_score', 'weekly_score', 'monthly_score')
+        }),
+        ('Timestamp', {
+            'fields': ('updated_at',)
+        }),
+    )
+    
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+        return qs.select_related('user')
 

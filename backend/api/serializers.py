@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import User, Incident, EvidenceFile
+from .models import User, Incident, EvidenceFile, GameProgress, GameScore, Achievement, Leaderboard
 import json
 
 
@@ -193,4 +193,93 @@ class IncidentCreateSerializer(serializers.ModelSerializer):
         print(f"{'='*60}\n")
         
         return incident
+
+
+# Gamified Learning Serializers
+
+class GameProgressSerializer(serializers.ModelSerializer):
+    """Serializer for GameProgress model"""
+    
+    user_name = serializers.CharField(source='user.name', read_only=True)
+    user_email = serializers.CharField(source='user.email', read_only=True)
+    win_rate = serializers.SerializerMethodField()
+    
+    class Meta:
+        model = GameProgress
+        fields = [
+            'progress_id', 'user', 'user_name', 'user_email', 'game_type',
+            'total_score', 'high_score', 'games_played', 'games_won', 'win_rate',
+            'badges_earned', 'level', 'experience_points',
+            'created_at', 'updated_at', 'last_played'
+        ]
+        read_only_fields = ['progress_id', 'user', 'created_at', 'updated_at']
+    
+    def get_win_rate(self, obj):
+        if obj.games_played == 0:
+            return 0
+        return round((obj.games_won / obj.games_played) * 100, 2)
+
+
+class GameScoreSerializer(serializers.ModelSerializer):
+    """Serializer for GameScore model"""
+    
+    user_name = serializers.CharField(source='user.name', read_only=True)
+    
+    class Meta:
+        model = GameScore
+        fields = [
+            'score_id', 'user', 'user_name', 'game_type', 'score',
+            'time_taken', 'difficulty_level', 'correct_answers',
+            'total_questions', 'accuracy', 'streak', 'bonus_points',
+            'created_at'
+        ]
+        read_only_fields = ['score_id', 'user', 'created_at']
+
+
+class GameScoreCreateSerializer(serializers.ModelSerializer):
+    """Serializer for creating game scores"""
+    
+    class Meta:
+        model = GameScore
+        fields = [
+            'game_type', 'score', 'time_taken', 'difficulty_level',
+            'correct_answers', 'total_questions', 'accuracy',
+            'streak', 'bonus_points'
+        ]
+    
+    def validate(self, data):
+        # Calculate accuracy if not provided
+        if data.get('total_questions', 0) > 0 and 'accuracy' not in data:
+            data['accuracy'] = round((data.get('correct_answers', 0) / data['total_questions']) * 100, 2)
+        return data
+
+
+class AchievementSerializer(serializers.ModelSerializer):
+    """Serializer for Achievement model"""
+    
+    user_name = serializers.CharField(source='user.name', read_only=True)
+    
+    class Meta:
+        model = Achievement
+        fields = [
+            'achievement_id', 'user', 'user_name', 'badge_name',
+            'badge_type', 'game_type', 'description', 'icon', 'earned_at'
+        ]
+        read_only_fields = ['achievement_id', 'user', 'earned_at']
+
+
+class LeaderboardSerializer(serializers.ModelSerializer):
+    """Serializer for Leaderboard model"""
+    
+    user_name = serializers.CharField(source='user.name', read_only=True)
+    user_email = serializers.CharField(source='user.email', read_only=True)
+    
+    class Meta:
+        model = Leaderboard
+        fields = [
+            'leaderboard_id', 'user', 'user_name', 'user_email',
+            'game_type', 'total_score', 'rank',
+            'weekly_score', 'monthly_score', 'updated_at'
+        ]
+        read_only_fields = ['leaderboard_id', 'rank', 'updated_at']
 

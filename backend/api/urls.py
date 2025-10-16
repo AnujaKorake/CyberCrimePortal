@@ -2,7 +2,9 @@ from django.urls import path
 from .views import (
     RegisterView, LoginView,
     IncidentCreateView, IncidentListView, IncidentDetailView,
-    AIChatbotView
+    AIChatbotView,
+    GameProgressView, GameScoreSubmitView, GameScoreHistoryView,
+    LeaderboardView, AchievementsView
 )
 
 urlpatterns = [
@@ -20,5 +22,16 @@ urlpatterns = [
     
     # AI Chatbot endpoint
     path('ai/chat', AIChatbotView.as_view(), name='ai-chatbot'),  # POST to chat with AI
+    
+    # Gamified Learning endpoints
+    path('games/progress', GameProgressView.as_view(), name='game-progress-all'),  # GET all progress
+    path('games/progress/<str:game_type>', GameProgressView.as_view(), name='game-progress'),  # GET specific game progress
+    path('games/score/submit', GameScoreSubmitView.as_view(), name='game-score-submit'),  # POST to submit score
+    path('games/scores', GameScoreHistoryView.as_view(), name='game-scores-all'),  # GET all scores
+    path('games/scores/<str:game_type>', GameScoreHistoryView.as_view(), name='game-scores'),  # GET game scores
+    path('games/leaderboard', LeaderboardView.as_view(), name='leaderboard-all'),  # GET all leaderboards
+    path('games/leaderboard/<str:game_type>', LeaderboardView.as_view(), name='leaderboard'),  # GET specific leaderboard
+    path('games/achievements', AchievementsView.as_view(), name='achievements-all'),  # GET all achievements
+    path('games/achievements/<str:game_type>', AchievementsView.as_view(), name='achievements'),  # GET game achievements
 ]
 

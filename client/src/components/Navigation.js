@@ -95,6 +95,9 @@ const Navigation = ({ user, onLogout, showTrackBadge = false }) => {
             <LinkContainer to="/awareness">
               <Nav.Link>Awareness Hub</Nav.Link>
             </LinkContainer>
+            <LinkContainer to="/games">
+              <Nav.Link>Cyber Games</Nav.Link>
+            </LinkContainer>
             <LinkContainer to="/track">
               <Nav.Link className="d-flex align-items-center">
                 Track

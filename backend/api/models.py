@@ -159,3 +159,134 @@ class EvidenceFile(models.Model):
     def __str__(self):
         return f"{self.file_name} - {self.incident.case_id}"
 
+
+# Gamified Learning Models
+
+class GameProgress(models.Model):
+    """Track user's overall game progress and achievements"""
+    
+    GAME_TYPES = [
+        ('phishing_detective', 'Phishing Detective'),
+        ('password_guardian', 'Password Guardian'),
+        ('scenario_survivor', 'Cyber Scenario Survivor'),
+    ]
+    
+    progress_id = models.AutoField(primary_key=True)
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='game_progress')
+    game_type = models.CharField(max_length=50, choices=GAME_TYPES)
+    
+    # Scores and stats
+    total_score = models.IntegerField(default=0)
+    high_score = models.IntegerField(default=0)
+    games_played = models.IntegerField(default=0)
+    games_won = models.IntegerField(default=0)
+    
+    # Achievements
+    badges_earned = models.JSONField(default=list)  # List of badge IDs
+    level = models.IntegerField(default=1)
+    experience_points = models.IntegerField(default=0)
+    
+    # Timestamps
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    last_played = models.DateTimeField(auto_now=True)
+    
+    class Meta:
+        db_table = 'game_progress'
+        unique_together = ['user', 'game_type']
+        ordering = ['-updated_at']
+        indexes = [
+            models.Index(fields=['user', 'game_type']),
+            models.Index(fields=['-total_score']),
+        ]
+    
+    def __str__(self):
+        return f"{self.user.email} - {self.game_type}"
+
+
+class GameScore(models.Model):
+    """Individual game session scores"""
+    
+    score_id = models.AutoField(primary_key=True)
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='game_scores')
+    game_type = models.CharField(max_length=50, choices=GameProgress.GAME_TYPES)
+    
+    score = models.IntegerField()
+    time_taken = models.IntegerField(null=True, blank=True)  # In seconds
+    difficulty_level = models.CharField(max_length=20, default='beginner')
+    
+    # Game-specific data
+    correct_answers = models.IntegerField(default=0)
+    total_questions = models.IntegerField(default=0)
+    accuracy = models.DecimalField(max_digits=5, decimal_places=2, default=0)  # Percentage
+    
+    # Additional stats
+    streak = models.IntegerField(default=0)
+    bonus_points = models.IntegerField(default=0)
+    
+    created_at = models.DateTimeField(auto_now_add=True)
+    
+    class Meta:
+        db_table = 'game_scores'
+        ordering = ['-created_at']
+        indexes = [
+            models.Index(fields=['user', '-created_at']),
+            models.Index(fields=['game_type', '-score']),
+        ]
+    
+    def __str__(self):
+        return f"{self.user.email} - {self.game_type} - {self.score}"
+
+
+class Achievement(models.Model):
+    """Badges and achievements earned by users"""
+    
+    achievement_id = models.AutoField(primary_key=True)
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='achievements')
+    
+    badge_name = models.CharField(max_length=100)
+    badge_type = models.CharField(max_length=50)  # e.g., 'bronze', 'silver', 'gold', 'master'
+    game_type = models.CharField(max_length=50, choices=GameProgress.GAME_TYPES)
+    
+    description = models.TextField()
+    icon = models.CharField(max_length=50)  # Icon identifier
+    
+    earned_at = models.DateTimeField(auto_now_add=True)
+    
+    class Meta:
+        db_table = 'achievements'
+        ordering = ['-earned_at']
+        unique_together = ['user', 'badge_name', 'game_type']
+    
+    def __str__(self):
+        return f"{self.user.email} - {self.badge_name}"
+
+
+class Leaderboard(models.Model):
+    """Aggregated leaderboard data for efficient querying"""
+    
+    leaderboard_id = models.AutoField(primary_key=True)
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='leaderboard_entries')
+    game_type = models.CharField(max_length=50, choices=GameProgress.GAME_TYPES)
+    
+    total_score = models.IntegerField(default=0)
+    rank = models.IntegerField(default=0)
+    
+    # Period-based rankings
+    weekly_score = models.IntegerField(default=0)
+    monthly_score = models.IntegerField(default=0)
+    
+    updated_at = models.DateTimeField(auto_now=True)
+    
+    class Meta:
+        db_table = 'leaderboard'
+        unique_together = ['user', 'game_type']
+        ordering = ['-total_score']
+        indexes = [
+            models.Index(fields=['game_type', '-total_score']),
+            models.Index(fields=['game_type', '-weekly_score']),
+            models.Index(fields=['game_type', '-monthly_score']),
+        ]
+    
+    def __str__(self):
+        return f"#{self.rank} - {self.user.name} - {self.game_type}"

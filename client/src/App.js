@@ -10,7 +10,6 @@ import Register from './components/Register';
 import Dashboard from './components/Dashboard';
 import Report from './components/Report';
 import Awareness from './components/Awareness';
-import Chatbot from './components/Chatbot';
 import Navigation from './components/Navigation';
 import Home from './components/Home';
 import AdminLogin from './components/AdminLogin';
@@ -24,6 +23,11 @@ import AuthModal from './components/AuthModal';
 import VoiceRecorder from './components/VoiceRecorder';
 import EmergencyContacts from './components/EmergencyContacts';
 import CybersecurityTips from './components/CybersecurityTips';
+import GamifiedLearningHub from './components/games/GamifiedLearningHub';
+import PhishingDetective from './components/games/PhishingDetective';
+import PasswordGuardian from './components/games/PasswordGuardian';
+import ScenarioSurvivor from './components/games/ScenarioSurvivor';
+import Leaderboard from './components/games/Leaderboard';
 
 // Component to handle tracking badge reset on route change
 const NavigationWithTracking = ({ user, admin, onLogout, showTrackBadge, resetTrackBadge, unreadNotifications }) => {
@@ -350,14 +354,46 @@ function App() {
             }
           />
 
-          {/* Chatbot route */}
+          {/* Gamified Learning Hub route */}
           <Route
-            path="/chatbot"
+            path="/games"
             element={
               <PrivateUserRoute>
-                <div className="container mt-4">
-                  <Chatbot userId={user?.user_id} userRole="user" emergencyMode={emergencyMode} />
-                </div>
+                <GamifiedLearningHub user={user} />
+              </PrivateUserRoute>
+            }
+          />
+
+          {/* Individual Game Routes */}
+          <Route
+            path="/games/phishing-detective"
+            element={
+              <PrivateUserRoute>
+                <PhishingDetective user={user} />
+              </PrivateUserRoute>
+            }
+          />
+          <Route
+            path="/games/password-guardian"
+            element={
+              <PrivateUserRoute>
+                <PasswordGuardian user={user} />
+              </PrivateUserRoute>
+            }
+          />
+          <Route
+            path="/games/scenario-survivor"
+            element={
+              <PrivateUserRoute>
+                <ScenarioSurvivor user={user} />
+              </PrivateUserRoute>
+            }
+          />
+          <Route
+            path="/games/leaderboard"
+            element={
+              <PrivateUserRoute>
+                <Leaderboard user={user} />
               </PrivateUserRoute>
             }
           />
@@ -391,13 +427,6 @@ function App() {
           {/* Redirect any other /admin/* paths to admin login */}
           <Route path="/admin/*" element={<Navigate to="/admin/login" replace />} />
         </Routes>
-
-        {/* Add Chatbot to Dashboard if you want it to appear there */}
-        {user && window.location.pathname === '/dashboard' && (
-          <div className="container mt-4">
-            <Chatbot userId={user.user_id} userRole="user" emergencyMode={emergencyMode} />
-          </div>
-        )}
 
         {/* Emergency Contacts Modal (appears in emergency mode) */}
         {emergencyMode && <EmergencyContacts modal={true} />}

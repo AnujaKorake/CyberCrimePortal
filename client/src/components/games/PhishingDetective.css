@@ -1,0 +1,192 @@
+.phishing-detective-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-attachment: fixed;
+}
+
+.game-intro-card,
+.results-card {
+  border-radius: 20px;
+  animation: slideUp 0.6s ease;
+}
+
+.intro-icon {
+  animation: bounce 2s ease infinite;
+}
+
+.feature-box {
+  padding: 1.5rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+
+.feature-box:hover {
+  transform: translateY(-5px);
+}
+
+.email-card {
+  border-radius: 16px;
+  animation: slideIn 0.5s ease;
+}
+
+.email-body {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
+
+.answer-btn {
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  border: 3px solid transparent;
+}
+
+.answer-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.timer {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #28a745;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  border-radius: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.timer-warning {
+  color: #ffc107;
+  animation: pulse 1s ease infinite;
+}
+
+.timer-danger {
+  color: #dc3545;
+  animation: shake 0.5s ease infinite;
+}
+
+.progress-thin {
+  height: 8px;
+  border-radius: 10px;
+}
+
+.feedback-card {
+  border-radius: 16px;
+  animation: popIn 0.5s ease;
+}
+
+.feedback-card.correct {
+  border: 3px solid #28a745;
+  background: linear-gradient(to bottom, #d4edda, #ffffff);
+}
+
+.feedback-card.incorrect {
+  border: 3px solid #dc3545;
+  background: linear-gradient(to bottom, #f8d7da, #ffffff);
+}
+
+.stat-card {
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: scale(1.05);
+}
+
+.results-icon {
+  animation: bounce 1s ease infinite;
+}
+
+.celebration-modal .modal-content {
+  background: transparent !important;
+  border: none !important;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+@media (max-width: 768px) {
+  .email-card {
+    font-size: 0.9rem;
+  }
+
+  .timer {
+    font-size: 1.2rem;
+  }
+
+  .answer-btn h5 {
+    font-size: 1rem;
+  }
+}
+

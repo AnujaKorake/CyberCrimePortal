@@ -1,0 +1,195 @@
+.leaderboard-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-attachment: fixed;
+}
+
+.leaderboard-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  border-radius: 50%;
+  box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+  animation: float 3s ease-in-out infinite;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.leaderboard-card {
+  border-radius: 20px;
+  overflow: hidden;
+  animation: slideUp 0.6s ease;
+}
+
+.user-rank-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 1.5rem;
+  border: none;
+}
+
+.rank-badge {
+  font-size: 1.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+}
+
+.leaderboard-table {
+  font-size: 0.95rem;
+}
+
+.leaderboard-table thead {
+  background: #f8f9fa;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.leaderboard-table thead th {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: #6c757d;
+  padding: 1rem;
+}
+
+.leaderboard-table tbody tr {
+  transition: all 0.3s ease;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.leaderboard-table tbody tr:hover {
+  background: #f8f9fa;
+  transform: translateX(5px);
+}
+
+.rank-cell {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.rank-1 {
+  background: linear-gradient(to right, #fff9e6, #ffffff);
+  border-left: 4px solid #ffd700;
+}
+
+.rank-2 {
+  background: linear-gradient(to right, #f0f0f0, #ffffff);
+  border-left: 4px solid #c0c0c0;
+}
+
+.rank-3 {
+  background: linear-gradient(to right, #ffe4d1, #ffffff);
+  border-left: 4px solid #cd7f32;
+}
+
+.text-bronze {
+  color: #cd7f32;
+}
+
+.rank-number {
+  font-weight: bold;
+  color: #6c757d;
+}
+
+.current-user {
+  background: linear-gradient(to right, #e3f2fd, #ffffff) !important;
+  border-left: 4px solid #2196f3;
+  font-weight: 500;
+}
+
+.current-user:hover {
+  background: linear-gradient(to right, #bbdefb, #f8f9fa) !important;
+}
+
+.player-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.score-badge {
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+}
+
+.nav-tabs .nav-link {
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 10px 10px 0 0;
+  margin-right: 0.25rem;
+  transition: all 0.3s ease;
+}
+
+.nav-tabs .nav-link:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.nav-tabs .nav-link.active {
+  background: white;
+  color: #667eea;
+  font-weight: 600;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .leaderboard-table {
+    font-size: 0.85rem;
+  }
+
+  .player-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+  }
+
+  .rank-badge {
+    font-size: 1.2rem;
+    padding: 0.3rem 0.8rem;
+  }
+
+  .score-badge {
+    font-size: 0.85rem;
+    padding: 0.3rem 0.6rem;
+  }
+
+  .user-rank-header {
+    padding: 1rem;
+  }
+}
+
